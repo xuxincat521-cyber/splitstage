@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplitStage — AI Short-Drama Revenue Splitting on Stellar</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef;margin:0;padding:24px}
+.card{max-width:760px;margin:auto;background:#151b33;border-radius:16px;padding:28px}
+h1{margin:0 0 4px}.sub{color:#9fb0d8;margin-bottom:20px}
+label{display:block;margin:14px 0 6px;color:#c7d2f0}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #334;background:#0b1020;color:#fff;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{margin-top:20px;width:100%;padding:14px;border:0;border-radius:10px;background:#6c5cff;color:#fff;font-size:17px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+td,th{padding:10px;border-bottom:1px solid #2a3355;text-align:left}
+.bar{height:10px;background:#6c5cff;border-radius:5px}
+.receipt{margin-top:20px;background:#0e2a1e;border:1px solid #1f6b4a;padding:16px;border-radius:10px;word-break:break-all}
+a{color:#7ee2b8}.warn{color:#ffb3b3}
+</style></head><body><div class="card">
+<h1>🎬 SplitStage</h1>
+<div class="sub">One merchant payment → whole AI short-drama crew, in a single Stellar transaction.</div>
+<label>Total revenue (XLM)</label>
+<input id="total" type="number" value="100" min="0" step="any">
+<div class="grid">
+<div><label>Director %</label><input id="director" type="number" value="40"></div>
+<div><label>Writer %</label><input id="writer" type="number" value="30"></div>
+<div><label>Editor %</label><input id="editor" type="number" value="20"></div>
+<div><label>Actor %</label><input id="actor" type="number" value="10"></div>
+</div>
+<button onclick="calc()">Split revenue</button>
+<div id="out"></div>
+<div class="receipt">
+<b>✅ Verified on Stellar testnet</b><br>
+100 XLM split 40 / 30 / 20 / 10 in 1 transaction, 4 payment operations.<br>
+TX: 3596d2a6bd9e982652f16fc406935aef56a1d18a8f1145d880eacb925103ba64<br>
+<a href="https://stellar.expert/explorer/testnet/tx/3596d2a6bd9e982652f16fc406935aef56a1d18a8f1145d880eacb925103ba64" target="_blank">View on-chain receipt on stellar.expert →</a>
+</div>
+<p class="sub">Run it yourself: <code>pip install -r requirements.txt &amp;&amp; python splitstage.py demo 100</code> (testnet only, Friendbot-funded, no real funds).</p>
+</div>
+<script>
+function calc(){
+  const total=parseFloat(document.getElementById('total').value)||0;
+  const crew=['director','writer','editor','actor'].map(r=>[r,parseFloat(document.getElementById(r).value)||0]);
+  const sum=crew.reduce((a,c)=>a+c[1],0);
+  const out=document.getElementById('out');
+  if(sum!==100){out.innerHTML='<p class="warn">Shares must sum to 100% (now '+sum+'%)</p>';return;}
+  let assigned=0,rows='';
+  crew.forEach(([role,pct],i)=>{
+    let amt=i===crew.length-1?total-assigned:Math.round(total*pct)/100;
+    assigned+=amt;
+    rows+='<tr><td>'+role+'</td><td>'+pct+'%</td><td><b>'+amt.toFixed(7)+' XLM</b></td><td style="width:35%"><div class="bar" style="width:'+pct+'%"></div></td></tr>';
+  });
+  out.innerHTML='<table><tr><th>Role</th><th>Share</th><th>Receives</th><th></th></tr>'+rows+'</table><p>All 4 payments execute atomically in one Stellar transaction — everyone paid, or nobody is. Receipt is public and permanent.</p>';
+}
+calc();
+</script></body></html>

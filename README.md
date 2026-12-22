@@ -36,9 +36,19 @@ First run creates producer + crew testnet accounts and funds them via
 Friendbot. Secrets are stored locally in `.secrets.json` (chmod 600,
 git-ignored, testnet only — never use for mainnet funds).
 
+## Demo
+- **`demo.html`** — interactive web demo, no server needed: open it in any
+  browser, enter total revenue and crew percentages, and see each role's
+  payout plus the verified on-chain receipt link above.
+- **`demo.mp4`** — 50-second subtitled demo video: the problem, share
+  setup, a real `splitstage.py demo 100` run, the confirmed testnet
+  transaction, and how anyone verifies the receipt on stellar.expert.
+- `make_demo_video.py` — regenerates `demo.mp4` (PIL + ffmpeg).
+
 ## Files
 - `splitstage.py` — the whole app (split math, account setup, transaction)
 - `test_splitstage.py` — unit tests (split sums, odd amounts)
+- `demo.html` / `demo.mp4` — web demo and demo video
 - `requirements.txt` — stellar-sdk
 
 ## Roadmap
